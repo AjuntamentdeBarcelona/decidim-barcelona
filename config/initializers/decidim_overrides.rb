@@ -42,6 +42,7 @@ Rails.application.config.to_prepare do
   Decidim::Initiatives::ApplicationFormPDF.prepend(Decidim::Overrides::Initiatives::ApplicationFormPdf)
   Decidim::Verifications::AuthorizationsController.include(Decidim::Verifications::AuthorizationsControllerOverride)
   Decidim::OpenDataExporter.prepend(Decidim::Overrides::OpenDataExporter)
+  Decidim::OpenDataJob.prepend(Decidim::Overrides::OpenDataJob)
 
   Decidim.find_component_manifest(:surveys).export_manifests
          .find { |manifest| manifest.name == :published_survey_user_responses }
