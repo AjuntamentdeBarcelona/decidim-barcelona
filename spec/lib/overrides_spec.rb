@@ -50,11 +50,13 @@ checksums = [
       "/app/helpers/decidim/paginate_helper.rb" => "524793b7089d0571d46fa9be7dd6e74a",
       "/app/packs/stylesheets/decidim/legacy/email.scss" => "f60e0fc1de4db8493a67329696cd5598",
       "/app/presenters/decidim/official_author_presenter.rb" => "dbfb2fefa1c75d703e65443cd68014c2",
+      "/app/services/decidim/open_data_exporter.rb" => "231a2009ebed95bdfbf3e6d44dfe5e94", # open data files generated in streaming to keep memory bounded, see app/lib/decidim/overrides/open_data_exporter.rb
       "/app/views/layouts/decidim/footer/_main_legal.html.erb" => "d4d3e477b5eb6840b915a836b1a7f417",
       "/app/views/layouts/decidim/footer/_mini.html.erb" => "c67cc97db27cdcf926f60682e399f688",
       "/app/views/layouts/decidim/header/_main.html.erb" => "2808459045fd14b7f8d689fbbd6dfa4e",
       "/app/views/layouts/decidim/mailer.html.erb" => "6a08103c75e5db737a38cd365428a177",
       "/app/views/layouts/decidim/newsletter_base.html.erb" => "28111c73d348ec8d1cdc1180d3ff5d21",
+      "/lib/decidim/exporters/csv.rb" => "c9e63c89abc9a8b170c676cae2b156f3", # subclassed by app/lib/decidim/overrides/exporters/streaming_csv.rb, which must produce the same output
       "/lib/decidim/search_resource_fields_mapper.rb" => "b0e0b9f28304241a0f2d6742a6460821"
     }
   },
