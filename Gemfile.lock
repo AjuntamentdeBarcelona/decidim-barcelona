@@ -1,6 +1,6 @@
 GIT
   remote: https://github.com/AjuntamentdeBarcelona/decidim-internal-evaluation-module
-  revision: 8352585271f71177eda531e689b06a73beb268be
+  revision: 0b18fddf35e856328a7c70e24eb4b6f974463ce0
   branch: main
   specs:
     decidim-internal_evaluation (0.0.4)
