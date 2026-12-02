@@ -48,6 +48,7 @@ checksums = [
       "/app/cells/decidim/user_profile_cell.rb" => "0f20d006ccf4df77c59e3a2333a28a10",
       "/app/controllers/concerns/decidim/paginable.rb" => "4634ff10b44912e07a4a4dc8620f6743", # update per_page method in assemblies_controller_override.rb
       "/app/helpers/decidim/paginate_helper.rb" => "524793b7089d0571d46fa9be7dd6e74a",
+      "/app/jobs/decidim/open_data_job.rb" => "a35e1ada8bd538bc77be59da93bad936", # attach open data files without rewriting the whole collection, see app/lib/decidim/overrides/open_data_job.rb
       "/app/packs/stylesheets/decidim/legacy/email.scss" => "f60e0fc1de4db8493a67329696cd5598",
       "/app/presenters/decidim/official_author_presenter.rb" => "dbfb2fefa1c75d703e65443cd68014c2",
       "/app/services/decidim/open_data_exporter.rb" => "231a2009ebed95bdfbf3e6d44dfe5e94", # open data files generated in streaming to keep memory bounded, see app/lib/decidim/overrides/open_data_exporter.rb
