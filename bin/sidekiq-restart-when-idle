@@ -7,8 +7,9 @@
 #   MIN_RSS_MB  only restart when Sidekiq uses more memory than this, in MB
 #               (default 1024; 0 restarts it whenever it is idle)
 #
-# Run hourly by cron (config/schedule.rb). Sidekiq runs as a systemd user service
-# installed by capistrano-sidekiq; its unit is read from the process cgroup.
+# Run daily by cron after the nightly open data export (config/schedule.rb).
+# Sidekiq runs as a systemd user service installed by capistrano-sidekiq; its unit
+# is read from the process cgroup.
 # Every restart is logged to syslog: journalctl -t sidekiq-restart
 set -euo pipefail
 
@@ -26,7 +27,7 @@ sidekiq_pid() {
   pgrep -f '^sidekiq ' | head -1
 }
 
-# Only one run at a time: a previous one may still be waiting for Sidekiq to be idle
+# Only one run at a time (e.g. when also run by hand)
 exec 9>"/tmp/${TAG}.lock"
 flock -n 9 || exit 0
 
@@ -52,7 +53,7 @@ while true; do
   [[ "$BUSY" == "0" ]] && break
 
   if ((waited >= MAX_WAIT_SECONDS)); then
-    log "Sidekiq still running ${BUSY:-?} jobs after $((waited / 60)) min, not restarting until the next run"
+    log "Sidekiq still running ${BUSY:-?} jobs after $((waited / 60)) min, not restarting"
     exit 0
   fi
 

@@ -9,8 +9,9 @@ set :bundle_command, "~/.rbenv/bin/rbenv exec bundle exec"
 job_type :bin, "cd :path && bin/:task :output"
 
 # Sidekiq keeps the memory used by big jobs (e.g. ~3 GB after the open data export).
-# Restart it when it uses more than 1 GB, waiting until it is not running any job.
-every 1.hour, at: 30, roles: [:worker] do
+# Restart it once the nightly export has finished, when it uses more than 1 GB,
+# waiting until it is not running any job.
+every 1.day, at: "6:30 am", roles: [:worker] do
   bin "sidekiq-restart-when-idle"
 end
 
