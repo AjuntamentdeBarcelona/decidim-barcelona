@@ -28,16 +28,24 @@ describe Decidim::Overrides::Surveys::PublishedSurveyUserResponses do
   end
 
   context "when the component has several surveys" do
-    let!(:first_response) { published_response_for(create(:survey, component:)) }
-    let!(:second_response) { published_response_for(create(:survey, component:)) }
+    let!(:first_response) { published_response_for(create(:survey, :published, component:)) }
+    let!(:second_response) { published_response_for(create(:survey, :published, component:)) }
 
     it "returns the published responses of all of them" do
       expect(collection).to contain_exactly(first_response, second_response)
     end
   end
 
+  context "when the survey is not published" do
+    before { published_response_for(create(:survey, component:)) }
+
+    it "is not exported" do
+      expect(collection).to be_empty
+    end
+  end
+
   context "when a response belongs to a question that is not published" do
-    let(:survey) { create(:survey, component:) }
+    let(:survey) { create(:survey, :published, component:) }
     let(:question) { create(:questionnaire_question, questionnaire: survey.questionnaire, survey_responses_published_at: nil) }
 
     before { create(:response, questionnaire: survey.questionnaire, question:) }
@@ -48,7 +56,7 @@ describe Decidim::Overrides::Surveys::PublishedSurveyUserResponses do
   end
 
   context "when the survey belongs to another component" do
-    before { published_response_for(create(:survey)) }
+    before { published_response_for(create(:survey, :published)) }
 
     it "is not exported" do
       expect(collection).to be_empty
