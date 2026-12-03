@@ -16,6 +16,12 @@ module Decidim
     # written straight to the target file, or to its entry of a ZIP file that is
     # written to disk as it is generated. The output (file names, CSV contents, README
     # and LICENSE) is the same as in Decidim::OpenDataExporter.
+    #
+    # Reported in https://github.com/decidim/decidim/issues/18252 and fixed upstream in
+    # https://github.com/decidim/decidim/pull/18261. Delete this override, its wiring in
+    # config/initializers/decidim_overrides.rb, app/lib/decidim/overrides/exporters/streaming_csv.rb,
+    # their spec and their checksums in spec/lib/overrides_spec.rb once we use a decidim
+    # version that includes that PR.
     module OpenDataExporter
       def export
         dirname = File.dirname(path)

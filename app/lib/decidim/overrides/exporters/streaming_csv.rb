@@ -23,6 +23,11 @@ module Decidim
       #
       # Rows are spooled with Marshal so values reach the CSV writer with the same
       # Ruby types as in Decidim::Exporters::CSV, producing exactly the same output.
+      #
+      # Reported in https://github.com/decidim/decidim/issues/18252 and fixed upstream in
+      # https://github.com/decidim/decidim/pull/18261. Delete this class (together with
+      # app/lib/decidim/overrides/open_data_exporter.rb) once we use a decidim
+      # version that includes that PR.
       class StreamingCsv < Decidim::Exporters::CSV
         BATCH_SIZE = 500
 
