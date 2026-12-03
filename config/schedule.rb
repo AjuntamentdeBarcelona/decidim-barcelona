@@ -8,19 +8,19 @@ set :bundle_command, "~/.rbenv/bin/rbenv exec bundle exec"
 
 job_type :bin, "cd :path && bin/:task :output"
 
-# Sidekiq keeps the memory used by big jobs (e.g. ~3 GB after the open data export).
-# Restart it once the nightly export has finished, when it uses more than 1 GB,
-# waiting until it is not running any job.
-every 1.day, at: "6:30 am", roles: [:worker] do
-  bin "sidekiq-restart-when-idle"
-end
-
 every 1.day, at: "1:00 am", roles: [:worker] do
   rake "decidim_proposals:upgrade:remove_valuator_orphan_records"
 end
 
 every 1.day, at: "2:00 am", roles: [:worker] do
   rake "decidim:open_data:export"
+end
+
+# Sidekiq keeps the memory used by big jobs (e.g. ~3 GB after the open data export).
+# Restart it once the nightly export has finished, when it uses more than 1 GB,
+# waiting until it is not running any job.
+every 1.day, at: "6:30 am", roles: [:worker] do
+  bin "sidekiq-restart-when-idle"
 end
 
 every 1.day, at: "7:00 am", roles: [:worker] do
