@@ -1,0 +1,64 @@
+#!/usr/bin/env bash
+# Restarts Sidekiq to release the memory it keeps after big jobs (e.g. the open data
+# export), without interrupting any job: if Sidekiq is running jobs, it waits until
+# none is running and then restarts it. Sidekiq keeps processing jobs while waiting.
+#
+# Usage: bin/sidekiq-restart-when-idle [MIN_RSS_MB]
+#   MIN_RSS_MB  only restart when Sidekiq uses more memory than this, in MB
+#               (default 1024; 0 restarts it whenever it is idle)
+#
+# Run hourly by cron (config/schedule.rb). Sidekiq runs as a systemd user service
+# installed by capistrano-sidekiq; its unit is read from the process cgroup.
+# Every restart is logged to syslog: journalctl -t sidekiq-restart
+set -euo pipefail
+
+MIN_RSS_MB="${1:-1024}"
+POLL_SECONDS=30
+MAX_WAIT_SECONDS=$((6 * 60 * 60))
+TAG="sidekiq-restart"
+
+log() {
+  logger -t "$TAG" "$*"
+  echo "$*"
+}
+
+sidekiq_pid() {
+  pgrep -f '^sidekiq ' | head -1
+}
+
+# Only one run at a time: a previous one may still be waiting for Sidekiq to be idle
+exec 9>"/tmp/${TAG}.lock"
+flock -n 9 || exit 0
+
+PID=$(sidekiq_pid) || true
+[[ -n "$PID" ]] || exit 0
+
+RSS_MB=$(($(ps -o rss= -p "$PID") / 1024))
+((RSS_MB > MIN_RSS_MB)) || exit 0
+
+UNIT=$(sed -nE 's#.*/([^/]+\.service)$#\1#p' "/proc/$PID/cgroup")
+if [[ -z "$UNIT" ]]; then
+  log "Cannot find the systemd unit of Sidekiq (PID $PID), not restarting"
+  exit 1
+fi
+
+waited=0
+while true; do
+  PID=$(sidekiq_pid) || true
+  [[ -n "$PID" ]] || exit 0
+
+  # The process title shows the running jobs: "sidekiq 7.3.10 decidim [2 of 5 busy]"
+  BUSY=$(ps -o args= -p "$PID" | sed -nE 's/.*\[([0-9]+) of [0-9]+ busy\].*/\1/p')
+  [[ "$BUSY" == "0" ]] && break
+
+  if ((waited >= MAX_WAIT_SECONDS)); then
+    log "Sidekiq still running ${BUSY:-?} jobs after $((waited / 60)) min, not restarting until the next run"
+    exit 0
+  fi
+
+  sleep "$POLL_SECONDS"
+  waited=$((waited + POLL_SECONDS))
+done
+
+log "Restarting $UNIT: Sidekiq (PID $PID) idle using ${RSS_MB} MB (limit ${MIN_RSS_MB} MB), waited $((waited / 60)) min"
+XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}" systemctl --user restart "$UNIT"

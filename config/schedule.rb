@@ -6,6 +6,14 @@
 # without which enqueued jobs never reach Sidekiq).
 set :bundle_command, "~/.rbenv/bin/rbenv exec bundle exec"
 
+job_type :bin, "cd :path && bin/:task :output"
+
+# Sidekiq keeps the memory used by big jobs (e.g. ~3 GB after the open data export).
+# Restart it when it uses more than 1 GB, waiting until it is not running any job.
+every 1.hour, at: 30, roles: [:worker] do
+  bin "sidekiq-restart-when-idle"
+end
+
 every 1.day, at: "1:00 am", roles: [:worker] do
   rake "decidim_proposals:upgrade:remove_valuator_orphan_records"
 end
