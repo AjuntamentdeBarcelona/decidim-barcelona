@@ -9,6 +9,11 @@ module Decidim
       # export in decidim-surveys still expects exactly one: it raises when the
       # component has no survey (breaking the whole open data generation) and only
       # exports the first survey when it has several.
+      #
+      # Reported in https://github.com/decidim/decidim/issues/18251 and fixed upstream in
+      # https://github.com/decidim/decidim/pull/18258. Delete this override, its wiring in
+      # config/initializers/decidim_overrides.rb, its spec and its checksum in
+      # spec/lib/overrides_spec.rb once we use a decidim version that includes that PR.
       module PublishedSurveyUserResponses
         def self.for(component)
           surveys = Decidim::Surveys::Survey.where(component:)

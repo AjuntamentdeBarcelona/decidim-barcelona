@@ -116,7 +116,7 @@ checksums = [
   {
     package: "decidim-surveys",
     files: {
-      "/lib/decidim/surveys/component.rb" => "66aaa8468124aad8b92919b100ea65d4" # published_survey_user_responses open data export supports components with 0 or many surveys, see app/lib/decidim/overrides/surveys/published_survey_user_responses.rb
+      "/lib/decidim/surveys/component.rb" => "66aaa8468124aad8b92919b100ea65d4" # published_survey_user_responses open data export supports components with 0 or many surveys, see app/lib/decidim/overrides/surveys/published_survey_user_responses.rb. Delete once we use a decidim version with https://github.com/decidim/decidim/pull/18258
     }
   },
   {
