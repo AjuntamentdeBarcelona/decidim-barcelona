@@ -6,21 +6,13 @@
 # without which enqueued jobs never reach Sidekiq).
 set :bundle_command, "~/.rbenv/bin/rbenv exec bundle exec"
 
-job_type :bin, "cd :path && bin/:task :output"
-
 every 1.day, at: "1:00 am", roles: [:worker] do
   rake "decidim_proposals:upgrade:remove_valuator_orphan_records"
 end
 
+# Generates the open data files in its own process instead of Sidekiq (see the task)
 every 1.day, at: "2:00 am", roles: [:worker] do
-  rake "decidim:open_data:export"
-end
-
-# Sidekiq keeps the memory used by big jobs (e.g. ~3 GB after the open data export).
-# Restart it once the nightly export has finished, when it uses more than 1 GB,
-# waiting until it is not running any job.
-every 1.day, at: "6:30 am", roles: [:worker] do
-  bin "sidekiq-restart-when-idle"
+  rake "decidim_barcelona:open_data:export"
 end
 
 every 1.day, at: "7:00 am", roles: [:worker] do
