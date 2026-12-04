@@ -141,5 +141,20 @@ describe Decidim::Overrides::OpenDataExporter do
       expect(io.string).to eq("\n")
       expect(csv.count).to eq(0)
     end
+
+    it "removes the spool file when a record cannot be serialized" do
+      failing_serializer = Class.new(Decidim::Exporters::Serializer) do
+        def serialize
+          raise ArgumentError, "invalid record" if resource[:id] == 2
+
+          resource
+        end
+      end
+      csv = described_class.new(failing_serializer)
+      spool_path = csv.instance_variable_get(:@spool).path
+
+      expect { csv.add([{ id: 1 }, { id: 2 }]) }.to raise_error(ArgumentError, "invalid record")
+      expect(File.exist?(spool_path)).to be(false)
+    end
   end
 end
