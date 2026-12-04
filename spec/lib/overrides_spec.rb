@@ -55,7 +55,8 @@ checksums = [
       "/app/views/layouts/decidim/header/_main.html.erb" => "2808459045fd14b7f8d689fbbd6dfa4e",
       "/app/views/layouts/decidim/mailer.html.erb" => "6a08103c75e5db737a38cd365428a177",
       "/app/views/layouts/decidim/newsletter_base.html.erb" => "28111c73d348ec8d1cdc1180d3ff5d21",
-      "/lib/decidim/search_resource_fields_mapper.rb" => "b0e0b9f28304241a0f2d6742a6460821"
+      "/lib/decidim/search_resource_fields_mapper.rb" => "b0e0b9f28304241a0f2d6742a6460821",
+      "/lib/tasks/decidim_open_data_tasks.rake" => "8c935a0479ead40428038add975ab041" # resource list copied in lib/tasks/open_data.rake, which generates the files without Sidekiq
     }
   },
   {
