@@ -19,6 +19,15 @@ module Decidim
     # Here the file is uploaded as a new blob and a single attachment row is
     # inserted for it, and the previous versions of the same file are looked up in
     # the database at that moment to purge them.
+    #
+    # Fixed upstream in https://github.com/decidim/decidim/pull/18129, backported to
+    # 0.32 in https://github.com/decidim/decidim/pull/18217, which serializes the
+    # publication with a row lock on the organization. We keep this simpler version
+    # because the open data files are generated one after another (see
+    # lib/tasks/open_data.rake), so two jobs do not publish the same file at the
+    # same time. Delete this override, its wiring in
+    # config/initializers/decidim_overrides.rb and its checksum in
+    # spec/lib/overrides_spec.rb once we use a decidim version with that PR.
     module OpenDataJob
       def perform(organization, resource = nil)
         path = nil
