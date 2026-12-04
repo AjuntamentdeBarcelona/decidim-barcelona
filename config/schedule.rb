@@ -10,7 +10,6 @@ every 1.day, at: "1:00 am", roles: [:worker] do
   rake "decidim_proposals:upgrade:remove_valuator_orphan_records"
 end
 
-# Generates the open data files in its own process instead of Sidekiq (see the task)
 every 1.day, at: "2:00 am", roles: [:worker] do
   rake "decidim_barcelona:open_data:export"
 end
