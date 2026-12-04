@@ -41,4 +41,8 @@ Rails.application.config.to_prepare do
   Decidim::Exporters::InitiativeVotesPDF.prepend(Decidim::Overrides::Exporters::InitiativeVotesPdf)
   Decidim::Initiatives::ApplicationFormPDF.prepend(Decidim::Overrides::Initiatives::ApplicationFormPdf)
   Decidim::Verifications::AuthorizationsController.include(Decidim::Verifications::AuthorizationsControllerOverride)
+  # Delete once we use a decidim version with https://github.com/decidim/decidim/pull/18261
+  Decidim::OpenDataExporter.prepend(Decidim::Overrides::OpenDataExporter)
+  # Delete once we use a decidim version with https://github.com/decidim/decidim/pull/18217
+  Decidim::OpenDataJob.prepend(Decidim::Overrides::OpenDataJob)
 end
