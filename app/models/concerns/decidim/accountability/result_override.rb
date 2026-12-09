@@ -14,9 +14,9 @@ module Decidim
           order(Arel.sql(%("#{table_name}"."position" ASC NULLS LAST)), created_at: :asc, id: :asc)
         }
 
-        # Same order for a flat list that mixes top-level results and their sub-results
-        # (the public results list): top-level results by position, each one followed by
-        # its own sub-results, also by position.
+        # Same order for a flat list that can mix top-level results and their sub-results
+        # (the public results list when searching by text): top-level results by position,
+        # each one followed by its own sub-results, also by position.
         scope :ordered_by_position_grouped_by_parent, lambda {
           joins(%(LEFT JOIN "#{table_name}" "parents" ON "parents"."id" = "#{table_name}"."parent_id"))
             .order(Arel.sql(<<~SQL.squish))
