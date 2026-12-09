@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_24_103016) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_09_161333) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "ltree"
   enable_extension "pg_catalog.plpgsql"
@@ -1291,7 +1291,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_24_103016) do
     t.string "email_digest", null: false
     t.string "locale", null: false
     t.text "name", null: false
-    t.text "phone", null: false
+    t.boolean "notifications_enabled", default: true, null: false
     t.string "session_token", null: false
     t.datetime "updated_at", null: false
     t.index ["decidim_meeting_id", "email_digest"], name: "index_guest_registrations_on_meeting_and_email_digest", unique: true
@@ -1345,7 +1345,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_24_103016) do
     t.jsonb "extra"
     t.integer "follows_count", default: 0, null: false
     t.boolean "guest_registrations_enabled", default: false, null: false
-    t.jsonb "guest_registrations_privacy_text"
     t.integer "iframe_access_level", default: 0
     t.integer "iframe_embed_type", default: 0
     t.float "latitude"
@@ -1357,11 +1356,14 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_24_103016) do
     t.datetime "published_at", precision: nil
     t.string "reference"
     t.jsonb "registration_email_custom_content"
+    t.jsonb "registration_form_announcement"
     t.boolean "registration_form_enabled", default: false
     t.jsonb "registration_terms"
     t.integer "registration_type", default: 0, null: false
     t.string "registration_url"
     t.boolean "registrations_enabled", default: false, null: false
+    t.datetime "registrations_end_at"
+    t.datetime "registrations_start_at"
     t.boolean "reminder_enabled", default: true, null: false
     t.jsonb "reminder_message_custom_content", default: {}, null: false
     t.integer "reserved_slots", default: 0, null: false
