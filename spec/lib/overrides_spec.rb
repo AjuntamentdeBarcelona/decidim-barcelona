@@ -58,7 +58,8 @@ checksums = [
       "/app/views/layouts/decidim/mailer.html.erb" => "6a08103c75e5db737a38cd365428a177",
       "/app/views/layouts/decidim/newsletter_base.html.erb" => "28111c73d348ec8d1cdc1180d3ff5d21",
       "/lib/decidim/exporters/csv.rb" => "c9e63c89abc9a8b170c676cae2b156f3", # subclassed by app/lib/decidim/overrides/exporters/streaming_csv.rb, which must produce the same output. Delete once we use a decidim version with https://github.com/decidim/decidim/pull/18261
-      "/lib/decidim/search_resource_fields_mapper.rb" => "b0e0b9f28304241a0f2d6742a6460821"
+      "/lib/decidim/search_resource_fields_mapper.rb" => "b0e0b9f28304241a0f2d6742a6460821",
+      "/lib/tasks/decidim_open_data_tasks.rake" => "8c935a0479ead40428038add975ab041" # resource list copied in lib/tasks/open_data.rake, which generates the files without Sidekiq
     }
   },
   {
