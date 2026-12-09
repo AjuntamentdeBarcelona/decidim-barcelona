@@ -5,13 +5,16 @@ module Decidim
     module ResultsControllerOverride
       private
 
-      # Same query as the gem (top-level results plus their sub-results), ordered by the
-      # admin-defined position, each result followed by its own sub-results.
+      # Unlike the gem, the list only shows the results of the current level (the top-level
+      # results, or the direct sub-results of `parent_id`), ordered by the admin-defined
+      # position. Sub-results are reached from their parent's page. A text search is the
+      # exception: it looks through all the levels, listing each sub-result found right
+      # after its parent when both match.
       def results
         @results ||= begin
-          parent_id = params[:parent_id].presence
-          child_ids = Result.where(component: current_component, parent_id:).pluck(:id)
-          search.result.where(parent_id: [parent_id] + child_ids).ordered_by_position_grouped_by_parent.page(params[:page]).per(12)
+          scope = search.result
+          scope = scope.where(parent_id: params[:parent_id].presence) if filter_params[:search_text_cont].blank?
+          scope.ordered_by_position_grouped_by_parent.page(params[:page]).per(12)
         end
       end
 
