@@ -6,10 +6,6 @@
 # without which enqueued jobs never reach Sidekiq).
 set :bundle_command, "~/.rbenv/bin/rbenv exec bundle exec"
 
-every 1.day, at: "1:00 am", roles: [:worker] do
-  rake "decidim_proposals:upgrade:remove_valuator_orphan_records"
-end
-
 every 1.day, at: "2:00 am", roles: [:worker] do
   rake "decidim_barcelona:open_data:export"
 end
