@@ -25,6 +25,17 @@ describe "Accountability results ordered by position" do
     expect(positions).to eq(positions.sort)
   end
 
+  def search_results_for(text)
+    visit Decidim::EngineRouter.main_proxy(component).results_path
+
+    within ".accountability__filters" do
+      fill_in "filter[search_text_cont]", with: text
+      click_button(type: "submit")
+    end
+
+    expect(page).to have_current_path(/search_text_cont/)
+  end
+
   describe "public results list" do
     it "shows the results by position, unpositioned last" do
       visit Decidim::EngineRouter.main_proxy(component).results_path
@@ -37,10 +48,49 @@ describe "Accountability results ordered by position" do
       let!(:alpha_last_child) { create(:result, component:, parent: first, position: 2, title: { ca: "Child Zulu" }) }
       let!(:alpha_first_child) { create(:result, component:, parent: first, position: 1, title: { ca: "Child Yankee" }) }
 
-      it "lists each result followed by its own sub-results" do
+      it "lists only the top-level results" do
         visit Decidim::EngineRouter.main_proxy(component).results_path
 
-        expect_order("#results", "Result Alpha", "Child Yankee", "Child Zulu", "Result Beta", "Child of Beta", "Result Gamma", "Result Omega")
+        expect_order("#results", "Result Alpha", "Result Beta", "Result Gamma", "Result Omega")
+        within "#results" do
+          expect(page).to have_no_content("Child")
+        end
+      end
+
+      it "lists the direct sub-results of the given parent by position" do
+        visit Decidim::EngineRouter.main_proxy(component).results_path(parent_id: first.id)
+
+        expect_order("#results", "Child Yankee", "Child Zulu")
+        within "#results" do
+          expect(page).to have_no_content("Child of Beta")
+          expect(page).to have_no_content("Result Alpha")
+        end
+      end
+
+      context "when searching by text" do
+        it "finds the sub-results that match" do
+          search_results_for("Yankee")
+
+          within "#results" do
+            expect(page).to have_content("Child Yankee")
+            expect(page).to have_no_content("Child Zulu")
+            expect(page).to have_no_content("Result Alpha")
+          end
+        end
+
+        context "when both a result and one of its sub-results match" do
+          let!(:matching_child) { create(:result, component:, parent: first, position: 3, title: { ca: "Zoom into Alpha" }) }
+
+          it "lists the sub-result right after its parent" do
+            search_results_for("Alpha")
+
+            expect_order("#results", "Result Alpha", "Zoom into Alpha")
+            within "#results" do
+              expect(page).to have_no_content("Child")
+              expect(page).to have_no_content("Result Beta")
+            end
+          end
+        end
       end
     end
   end
