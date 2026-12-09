@@ -13,7 +13,7 @@ checksums = [
       "/app/commands/decidim/accountability/admin/create_result.rb" => "1bb7534070b15208cb27d75ee69cd84f", # results position (display order)
       "/app/commands/decidim/accountability/admin/update_result.rb" => "ca437fa0af7d3ddf05685f23ee008339", # results position (display order)
       "/app/controllers/decidim/accountability/admin/results_controller.rb" => "a52c5a13a4c6911b7a552ac6a0819934", # results position (display order)
-      "/app/controllers/decidim/accountability/results_controller.rb" => "d4a054211ffd57884d31ed4adfe641e1", # results position (display order), taxonomy children fallback for components migrated from categories
+      "/app/controllers/decidim/accountability/results_controller.rb" => "d4a054211ffd57884d31ed4adfe641e1", # results position (display order), sub-results hidden from the list except when searching by text, taxonomy children fallback for components migrated from categories
       "/app/forms/decidim/accountability/admin/result_form.rb" => "5514ab52d225bcb70dee33f4ab360a4f", # results position (display order)
       "/app/helpers/decidim/accountability/application_helper.rb" => "3f294bce774933c061c551ea692c8c4c",
       "/app/models/decidim/accountability/result.rb" => "bb890c4d83a1a0a80367781445d4ff11", # external_id cleanup + results position (display order)
@@ -48,14 +48,18 @@ checksums = [
       "/app/cells/decidim/user_profile_cell.rb" => "0f20d006ccf4df77c59e3a2333a28a10",
       "/app/controllers/concerns/decidim/paginable.rb" => "4634ff10b44912e07a4a4dc8620f6743", # update per_page method in assemblies_controller_override.rb
       "/app/helpers/decidim/paginate_helper.rb" => "524793b7089d0571d46fa9be7dd6e74a",
+      "/app/jobs/decidim/open_data_job.rb" => "a35e1ada8bd538bc77be59da93bad936", # attach open data files without rewriting the whole collection, see app/lib/decidim/overrides/open_data_job.rb. Delete once we use a decidim version with https://github.com/decidim/decidim/pull/18217
       "/app/packs/stylesheets/decidim/legacy/email.scss" => "f60e0fc1de4db8493a67329696cd5598",
       "/app/presenters/decidim/official_author_presenter.rb" => "dbfb2fefa1c75d703e65443cd68014c2",
+      "/app/services/decidim/open_data_exporter.rb" => "231a2009ebed95bdfbf3e6d44dfe5e94", # open data files generated in streaming to keep memory bounded, see app/lib/decidim/overrides/open_data_exporter.rb. Delete once we use a decidim version with https://github.com/decidim/decidim/pull/18261
       "/app/views/layouts/decidim/footer/_main_legal.html.erb" => "d4d3e477b5eb6840b915a836b1a7f417",
       "/app/views/layouts/decidim/footer/_mini.html.erb" => "c67cc97db27cdcf926f60682e399f688",
       "/app/views/layouts/decidim/header/_main.html.erb" => "2808459045fd14b7f8d689fbbd6dfa4e",
       "/app/views/layouts/decidim/mailer.html.erb" => "6a08103c75e5db737a38cd365428a177",
       "/app/views/layouts/decidim/newsletter_base.html.erb" => "28111c73d348ec8d1cdc1180d3ff5d21",
-      "/lib/decidim/search_resource_fields_mapper.rb" => "b0e0b9f28304241a0f2d6742a6460821"
+      "/lib/decidim/exporters/csv.rb" => "c9e63c89abc9a8b170c676cae2b156f3", # subclassed by app/lib/decidim/overrides/exporters/streaming_csv.rb, which must produce the same output. Delete once we use a decidim version with https://github.com/decidim/decidim/pull/18261
+      "/lib/decidim/search_resource_fields_mapper.rb" => "b0e0b9f28304241a0f2d6742a6460821",
+      "/lib/tasks/decidim_open_data_tasks.rake" => "8c935a0479ead40428038add975ab041" # resource list copied in lib/tasks/open_data.rake, which generates the files without Sidekiq
     }
   },
   {
@@ -117,6 +121,12 @@ checksums = [
     files: {
       "/app/helpers/decidim/proposals/application_helper.rb" => "989633dddbf4fb2bac98fef58be83522",
       "/app/presenters/decidim/proposals/proposal_presenter.rb" => "400df0fffc5fa1b52ef09344409d5c78"
+    }
+  },
+  {
+    package: "decidim-surveys",
+    files: {
+      "/lib/decidim/surveys/component.rb" => "66aaa8468124aad8b92919b100ea65d4" # published_survey_user_responses open data export supports components with 0 or many surveys, see app/lib/decidim/overrides/surveys/published_survey_user_responses.rb. Delete once we use a decidim version with https://github.com/decidim/decidim/pull/18258
     }
   },
   {
