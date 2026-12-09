@@ -13,7 +13,7 @@ checksums = [
       "/app/commands/decidim/accountability/admin/create_result.rb" => "1bb7534070b15208cb27d75ee69cd84f", # results position (display order)
       "/app/commands/decidim/accountability/admin/update_result.rb" => "ca437fa0af7d3ddf05685f23ee008339", # results position (display order)
       "/app/controllers/decidim/accountability/admin/results_controller.rb" => "a52c5a13a4c6911b7a552ac6a0819934", # results position (display order)
-      "/app/controllers/decidim/accountability/results_controller.rb" => "d4a054211ffd57884d31ed4adfe641e1", # results position (display order), taxonomy children fallback for components migrated from categories
+      "/app/controllers/decidim/accountability/results_controller.rb" => "d4a054211ffd57884d31ed4adfe641e1", # results position (display order), sub-results hidden from the list except when searching by text, taxonomy children fallback for components migrated from categories
       "/app/forms/decidim/accountability/admin/result_form.rb" => "5514ab52d225bcb70dee33f4ab360a4f", # results position (display order)
       "/app/helpers/decidim/accountability/application_helper.rb" => "3f294bce774933c061c551ea692c8c4c",
       "/app/models/decidim/accountability/result.rb" => "bb890c4d83a1a0a80367781445d4ff11", # external_id cleanup + results position (display order)
@@ -117,6 +117,12 @@ checksums = [
     files: {
       "/app/helpers/decidim/proposals/application_helper.rb" => "989633dddbf4fb2bac98fef58be83522",
       "/app/presenters/decidim/proposals/proposal_presenter.rb" => "400df0fffc5fa1b52ef09344409d5c78"
+    }
+  },
+  {
+    package: "decidim-surveys",
+    files: {
+      "/lib/decidim/surveys/component.rb" => "66aaa8468124aad8b92919b100ea65d4" # published_survey_user_responses open data export supports components with 0 or many surveys, see app/lib/decidim/overrides/surveys/published_survey_user_responses.rb. Delete once we use a decidim version with https://github.com/decidim/decidim/pull/18258
     }
   },
   {
