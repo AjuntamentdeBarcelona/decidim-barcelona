@@ -18,8 +18,7 @@ describe "Meetings guest registration" do
            available_slots: 10,
            reserved_slots: 0,
            registration_terms: { en: "The registration terms" },
-           guest_registrations_enabled: true,
-           guest_registrations_privacy_text: { en: "The data protection text" })
+           guest_registrations_enabled: true)
   end
   let(:guest_registration_path) do
     Decidim::EngineRouter.main_proxy(component).new_meeting_guest_registration_path(meeting_id: meeting.id)
@@ -35,13 +34,11 @@ describe "Meetings guest registration" do
     click_on "Register to the meeting"
 
     expect(page).to have_current_path(guest_registration_path, ignore_query: true)
-    expect(page).to have_content("The data protection text")
+    expect(page).to have_content("The registration terms")
 
     fill_in "Name and surname", with: "Ana Guest"
     fill_in "Email", with: "ana@example.org"
-    fill_in "Phone", with: "+34 600 123 456"
-    check "I have read and accept the data protection information"
-    check "I accept the registration terms"
+    check "I have read and understood the privacy policy and I accept the processing of my data."
     click_on "Register"
 
     expect(page).to have_content("Your registration has been confirmed")
