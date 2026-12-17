@@ -22,7 +22,7 @@ GIT
 
 GIT
   remote: https://github.com/Platoniq/decidim-module-meetings_guest_registrations
-  revision: 3b359c39e43d2e977f13a3128eab83cf5e812601
+  revision: 10c69108ba52dc965c0c629865e390add8a5db82
   branch: feature/registration-form-tabs-and-guest-improvements
   specs:
     decidim-meetings_guest_registrations (0.1.0)
