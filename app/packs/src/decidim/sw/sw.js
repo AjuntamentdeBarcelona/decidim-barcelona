@@ -6,7 +6,7 @@
  * an action, the browser could show an old copy of the page with the flash
  * message of the previous action.
  *
- * Delete once we use a decidim version with this fix.
+ * Delete once we use a decidim version with https://github.com/decidim/decidim/pull/18381
  */
 import {
   imageCache,

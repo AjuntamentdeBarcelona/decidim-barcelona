@@ -41,7 +41,7 @@ Rails.application.config.to_prepare do
   Decidim::Exporters::InitiativeVotesPDF.prepend(Decidim::Overrides::Exporters::InitiativeVotesPdf)
   Decidim::Initiatives::ApplicationFormPDF.prepend(Decidim::Overrides::Initiatives::ApplicationFormPdf)
   Decidim::Verifications::AuthorizationsController.include(Decidim::Verifications::AuthorizationsControllerOverride)
-  # Delete once we use a decidim version with the service worker fix (see app/packs/src/decidim/sw/sw.js)
+  # Delete once we use a decidim version with https://github.com/decidim/decidim/pull/18381 (see app/packs/src/decidim/sw/sw.js)
   ActiveSupport.on_load(:action_view) { prepend Decidim::FlashHelperExtensionsOverride }
   # Delete once we use a decidim version with https://github.com/decidim/decidim/pull/18261
   Decidim::OpenDataExporter.prepend(Decidim::Overrides::OpenDataExporter)

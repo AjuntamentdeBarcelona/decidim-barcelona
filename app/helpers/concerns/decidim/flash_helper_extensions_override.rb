@@ -9,7 +9,7 @@ module Decidim
   # Decidim::FlashHelperExtensions defines display_flash_messages directly in
   # ActionView::Base, so this module is prepended there.
   #
-  # Delete once we use a decidim version with this fix.
+  # Delete once we use a decidim version with https://github.com/decidim/decidim/pull/18381
   module FlashHelperExtensionsOverride
     def display_flash_messages(...)
       response&.set_header("X-Decidim-Flash", "true") if flash.any? { |key, _value| !ignored_key?(key.to_sym) }
