@@ -8,7 +8,7 @@ namespace :anonymize do
   end
 
   desc "Anonymizes a production dump."
-  task all: [:users, :user_groups, :admins, :proposals]
+  task all: [:users, :admins, :proposals]
 
   def with_progress(collection, name:)
     total = collection.count
@@ -63,7 +63,6 @@ namespace :anonymize do
         invitation_token: nil,
         confirmation_token: nil,
         unconfirmed_email: nil,
-        avatar: nil,
         extra: {}
       )
 
@@ -74,28 +73,6 @@ namespace :anonymize do
       Decidim::Authorization.where(user:).find_each do |authorization|
         authorization.update_columns(unique_id: authorization.id)
       end
-    end
-  end
-
-  task user_groups: [:check, :environment] do
-    with_progress Decidim::UserGroup.all, name: "user groups" do |user_group|
-      user_group.update_columns(
-        email: "email-ug-#{user_group.id}@example.org",
-        name: "User Group #{user_group.id}",
-        nickname: "anon-ug-#{user_group.id}",
-        encrypted_password: "encryptedpassword#{user_group.id}",
-        reset_password_token: nil,
-        current_sign_in_at: nil,
-        last_sign_in_at: nil,
-        current_sign_in_ip: nil,
-        last_sign_in_ip: nil,
-        invitation_token: nil,
-        confirmation_token: nil,
-        unconfirmed_email: nil,
-        avatar: nil,
-        extra: {},
-        extended_data: user_group.extended_data.merge({ phone: "123456789", document_number: "document-#{user_group.id}" })
-      )
     end
   end
 
