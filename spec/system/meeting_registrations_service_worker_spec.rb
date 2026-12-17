@@ -38,6 +38,16 @@ describe "Meeting registrations with the service worker" do
     end
   end
 
+  # decidim-meetings_guest_registrations requires accepting the registration
+  # terms in the confirmation modal
+  def register_to_meeting
+    click_on "Register"
+    within "#meeting-registration-confirm-#{meeting.id}" do
+      check "meeting-registration-tos-agreement-#{meeting.id}"
+      click_on "Confirm"
+    end
+  end
+
   def cached_page(path)
     page.evaluate_async_script(<<~JS, path)
       const [path, done] = arguments;
@@ -79,10 +89,7 @@ describe "Meeting registrations with the service worker" do
   end
 
   it "shows the flash message of the last action when the page is slow" do
-    click_on "Register"
-    within "#meeting-registration-confirm-#{meeting.id}" do
-      click_on "Confirm"
-    end
+    register_to_meeting
     expect(page).to have_callout("You have joined the meeting successfully.")
 
     server[:slow] = true
@@ -98,10 +105,7 @@ describe "Meeting registrations with the service worker" do
   end
 
   it "does not keep the flash messages in the pages stored for offline use" do
-    click_on "Register"
-    within "#meeting-registration-confirm-#{meeting.id}" do
-      click_on "Confirm"
-    end
+    register_to_meeting
     expect(page).to have_callout("You have joined the meeting successfully.")
 
     cached_meeting_page = cached_page(resource_locator(meeting).path)
