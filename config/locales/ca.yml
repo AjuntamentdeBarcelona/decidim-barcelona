@@ -402,6 +402,9 @@ ca:
         new:
           nickname_help: El teu àlies (sobrenom) a %{organization}
           tos_agreement: En registrar-te acceptes %{link}.
+    download_your_data:
+      show:
+        internal_evaluations: Avaluacions internes
     ephemeral_census_authorization_handler:
       document_types:
         dni: DNI

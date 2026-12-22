@@ -403,6 +403,9 @@ es:
         new:
           nickname_help: Tu alias (nickname) en %{organization}
           tos_agreement: Al registrarte aceptas %{link}.
+    download_your_data:
+      show:
+        internal_evaluations: Evaluaciones internas
     ephemeral_census_authorization_handler:
       document_types:
         dni: DNI
