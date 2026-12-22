@@ -217,6 +217,13 @@ ca:
           create:
             error: "Hi ha hagut un problema en crear l'avaluació interna: %{message}"
             success: Avaluació interna creada correctament.
+          destroy:
+            error: Hi ha hagut un problema en eliminar l'avaluació interna.
+            success: Avaluació interna eliminada correctament.
+          evaluation_assignments_evaluations:
+            delete_evaluation: Elimina l'avaluació
+            delete_evaluation_confirm: Segur que vols eliminar la teva avaluació? La proposta tornarà a quedar pendent d'avaluar.
+            edit_evaluation: Edita l'avaluació
           form:
             save: Desar
             status: Estat
@@ -232,8 +239,11 @@ ca:
           update:
             error: "Hi ha hagut un problema en actualitzar l'avaluació interna: %{message}"
             success: Avaluació interna actualitzada correctament.
-          valuation_assignments_evaluations:
-            edit_evaluation: Edita l'avaluació
+      admin_log:
+        internal_evaluation:
+          create: "%{user_name} ha creat la seva avaluació interna de la proposta %{resource_name}"
+          delete: "%{user_name} ha eliminat la seva avaluació interna de la proposta %{resource_name}"
+          update: "%{user_name} ha actualitzat la seva avaluació interna de la proposta %{resource_name}"
     proposals:
       admin:
         exports:
@@ -241,7 +251,7 @@ ca:
       models:
         proposal:
           fields:
-            valuators: Estat de l'avaluació
+            evaluators: Estat de l'avaluació
     authorization_handlers:
       census16_authorization_handler:
         explanation: Verifica't amb el padró

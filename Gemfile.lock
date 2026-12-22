@@ -1,15 +1,4 @@
 GIT
-  remote: https://github.com/AjuntamentdeBarcelona/decidim-internal-evaluation-module
-  revision: 0b18fddf35e856328a7c70e24eb4b6f974463ce0
-  branch: main
-  specs:
-    decidim-internal_evaluation (0.0.4)
-      decidim-core (~> 0.32.0)
-      decidim-proposals (~> 0.32.0)
-      decidim-templates (~> 0.32.0)
-      deface (~> 1.9)
-
-GIT
   remote: https://github.com/AjuntamentdeBarcelona/decidim-module-kids
   revision: 9db203bad147d1fe702411d9142afdad8b94dd50
   branch: main
@@ -30,6 +19,17 @@ GIT
       decidim-forms (>= 0.32, < 0.33)
       decidim-meetings (>= 0.32, < 0.33)
       deface (>= 1.5)
+
+GIT
+  remote: https://github.com/alexrlpz/decidim-internal-evaluation-module
+  revision: 4a0325ae59c921bf7b0b74bd6d6a1098c8fde9de
+  branch: feat/delete-own-internal-evaluation
+  specs:
+    decidim-internal_evaluation (0.0.4)
+      decidim-core (~> 0.32.0)
+      decidim-proposals (~> 0.32.0)
+      decidim-templates (~> 0.32.0)
+      deface (~> 1.9)
 
 GIT
   remote: https://github.com/decidim-ice/decidim-module-decidim_awesome

@@ -217,6 +217,13 @@ es:
           create:
             error: "Hubo un problema al crear la evaluación interna: %{message}"
             success: Evaluación interna creada correctamente.
+          destroy:
+            error: Hubo un problema al eliminar la evaluación interna.
+            success: Evaluación interna eliminada correctamente.
+          evaluation_assignments_evaluations:
+            delete_evaluation: Eliminar evaluación
+            delete_evaluation_confirm: "¿Seguro que quieres eliminar tu evaluación? La propuesta volverá a quedar pendiente de evaluar."
+            edit_evaluation: Editar evaluación
           form:
             save: Guardar
             status: Estado
@@ -232,8 +239,11 @@ es:
           update:
             error: "Hubo un problema al actualizar la evaluación interna: %{message}"
             success: Evaluación interna actualizada correctamente.
-          valuation_assignments_evaluations:
-            edit_evaluation: Editar evaluación
+      admin_log:
+        internal_evaluation:
+          create: "%{user_name} creó su evaluación interna de la propuesta %{resource_name}"
+          delete: "%{user_name} eliminó su evaluación interna de la propuesta %{resource_name}"
+          update: "%{user_name} actualizó su evaluación interna de la propuesta %{resource_name}"
     proposals:
       admin:
         exports:
@@ -241,7 +251,7 @@ es:
       models:
         proposal:
           fields:
-            valuators: Estado de la evaluación
+            evaluators: Estado de la evaluación
     authorization_handlers:
       census16_authorization_handler:
         explanation: Verifícate con el padrón
